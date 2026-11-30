@@ -748,25 +748,29 @@
 
                     <div class="drawer-body">
 
-                        <div id="loginSection" class="auth-section active">
-                            <div class="floating-group">
-                                <i class="fa-solid fa-envelope icon-inside"></i>
-                                <input type="email" id="studentLoginEmail" class="floating-input" placeholder=" "
-                                    required>
-                                <label class="floating-label">Email</label>
+                        <form id="studentLoginForm" autocomplete="on"
+                            onsubmit="event.preventDefault(); performStudentLogin(); return false;">
+                            <div id="loginSection" class="auth-section active">
+                                <div class="floating-group">
+                                    <i class="fa-solid fa-envelope icon-inside"></i>
+                                    <input type="email" id="studentLoginEmail" name="email" autocomplete="username"
+                                        class="floating-input" placeholder=" " dir="ltr" style="text-align:left;"
+                                        required>
+                                    <label class="floating-label">Email</label>
+                                </div>
+                                <div class="floating-group">
+                                    <i class="fa-solid fa-lock icon-inside"></i>
+                                    <input type="password" id="studentLoginPass" name="password"
+                                        autocomplete="current-password" class="floating-input" placeholder=" " required>
+                                    <label class="floating-label">Password</label>
+                                    <i class="fa-solid fa-eye eye-toggle"
+                                        onclick="togglePass('studentLoginPass', this)"></i>
+                                </div>
+                                <button type="submit" class="btn-modern-action">Sign In</button>
+                                <p class="switch-link-center">New student? <a href="javascript:void(0)"
+                                        onclick="toggleAuthMode('signup')">Create Account</a></p>
                             </div>
-                            <div class="floating-group">
-                                <i class="fa-solid fa-lock icon-inside"></i>
-                                <input type="password" id="studentLoginPass" class="floating-input" placeholder=" "
-                                    required>
-                                <label class="floating-label">Password</label>
-                                <i class="fa-solid fa-eye eye-toggle"
-                                    onclick="togglePass('studentLoginPass', this)"></i>
-                            </div>
-                            <button onclick="performStudentLogin()" class="btn-modern-action">Sign In</button>
-                            <p class="switch-link-center">New student? <a href="javascript:void(0)"
-                                    onclick="toggleAuthMode('signup')">Create Account</a></p>
-                        </div>
+                        </form>
 
                         <div id="signupSection" class="auth-section">
                             <div class="floating-group">
@@ -830,14 +834,14 @@
 
                             <div class="floating-group">
                                 <i class="fa-solid fa-at icon-inside"></i>
-                                <input type="email" id="regEmail" class="floating-input" placeholder=" " required
-                                    oninput="validateSignupForm()">
+                                <input type="email" id="regEmail" class="floating-input" placeholder=" " dir="ltr"
+                                    style="text-align:left;" required oninput="validateSignupForm()">
                                 <label class="floating-label"> Email</label>
                             </div>
                             <div class="floating-group">
                                 <i class="fa-solid fa-envelope-circle-check icon-inside"></i>
-                                <input type="email" id="regEmailConfirm" class="floating-input" placeholder=" " required
-                                    oninput="validateSignupForm()">
+                                <input type="email" id="regEmailConfirm" class="floating-input" placeholder=" "
+                                    dir="ltr" style="text-align:left;" required oninput="validateSignupForm()">
                                 <label class="floating-label">Confirm Email</label>
                                 <small id="emailError" class="error-text">Emails do not match!</small>
                             </div>
